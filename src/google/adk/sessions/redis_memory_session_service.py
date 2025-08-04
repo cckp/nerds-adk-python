@@ -315,7 +315,7 @@ class RedisMemorySessionService(BaseSessionService):
         raw = await self.cache.get(key)
         if not raw:
             return {}
-        return json.loads(raw.decode())
+        return json.loads(raw.encode())
 
     async def _save_sessions(self, app_name: str, user_id: str, sessions: dict[str, Any]):
         key = f"{State.APP_PREFIX}{app_name}:{user_id}"
