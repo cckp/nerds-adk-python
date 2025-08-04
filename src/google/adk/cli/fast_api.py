@@ -147,6 +147,11 @@ def get_fast_api_app(
           location=location,
           agent_engine_id=agent_engine_id,
       )
+    elif session_service_uri.startswith("redis"):
+        from ..sessions.redis_memory_session_service import RedisMemorySessionService
+        session_service = RedisMemorySessionService(
+            uri=session_service_uri
+        )
     else:
       from ..sessions.database_session_service import DatabaseSessionService
 
